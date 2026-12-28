@@ -1,0 +1,117 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: retail-microservices
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - list:
+        elements:
+          - service: catalog
+            environment: dev
+            namespace: retail-dev
+            chartPath: charts/catalog
+            wave: "1"
+          - service: carts
+            environment: dev
+            namespace: retail-dev
+            chartPath: charts/carts
+            wave: "1"
+          - service: checkout
+            environment: dev
+            namespace: retail-dev
+            chartPath: charts/checkout
+            wave: "1"
+          - service: orders
+            environment: dev
+            namespace: retail-dev
+            chartPath: charts/orders
+            wave: "1"
+          - service: ui
+            environment: dev
+            namespace: retail-dev
+            chartPath: charts/ui
+            wave: "2"
+          - service: catalog
+            environment: staging
+            namespace: retail-staging
+            chartPath: charts/catalog
+            wave: "1"
+          - service: carts
+            environment: staging
+            namespace: retail-staging
+            chartPath: charts/carts
+            wave: "1"
+          - service: checkout
+            environment: staging
+            namespace: retail-staging
+            chartPath: charts/checkout
+            wave: "1"
+          - service: orders
+            environment: staging
+            namespace: retail-staging
+            chartPath: charts/orders
+            wave: "1"
+          - service: ui
+            environment: staging
+            namespace: retail-staging
+            chartPath: charts/ui
+            wave: "2"
+          - service: catalog
+            environment: production
+            namespace: retail-production
+            chartPath: charts/catalog
+            wave: "1"
+          - service: carts
+            environment: production
+            namespace: retail-production
+            chartPath: charts/carts
+            wave: "1"
+          - service: checkout
+            environment: production
+            namespace: retail-production
+            chartPath: charts/checkout
+            wave: "1"
+          - service: orders
+            environment: production
+            namespace: retail-production
+            chartPath: charts/orders
+            wave: "1"
+          - service: ui
+            environment: production
+            namespace: retail-production
+            chartPath: charts/ui
+            wave: "2"
+  template:
+    metadata:
+      name: 'retail-{{.service}}-{{.environment}}'
+      namespace: argocd
+      annotations:
+        argocd.argoproj.io/sync-wave: '{{.wave}}'
+      labels:
+        retail-store/environment: '{{.environment}}'
+        retail-store/service: '{{.service}}'
+    spec:
+      project: default
+      source:
+        repoURL: '{{.repoURL}}'
+        targetRevision: main
+        path: '{{.chartPath}}'
+        helm:
+          valueFiles:
+            - values.yaml
+            - 'values-{{.environment}}.yaml'
+          ignoreMissingValueFiles: true
+          parameters:
+            - name: environment
+              value: '{{.environment}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
