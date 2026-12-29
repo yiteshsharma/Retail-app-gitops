@@ -7,7 +7,7 @@ replicaCount: 1
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-checkout
   pullPolicy: IfNotPresent
-  tag: 
+  tag: '1.3.0'
 
 imagePullSecrets: []
 nameOverride: ''
@@ -74,12 +74,12 @@ configMap:
 
 app:
   persistence:
-    provider: 'in-memory'
+    provider: redis
     redis:
-      endpoint: ''
+      endpoint: "retail-dev-checkout-redis.lwndbu.0001.use1.cache.amazonaws.com:6379"
 
   endpoints:
-    orders: ''
+    orders: "http://orders:80"
 
 redis:
   create: false

@@ -7,7 +7,7 @@ replicaCount: 1
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-cart
   pullPolicy: IfNotPresent
-  tag: 
+  tag: "1.3.0"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -74,10 +74,12 @@ configMap:
 
 app:
   persistence:
-    provider: in-memory
+    provider: dynamodb
     dynamodb:
       tableName: Items
       createTable: false
+      region: us-west-2
+      endpoint: https://dynamodb.us-west-2.amazonaws.com
 
 dynamodb:
   create: false

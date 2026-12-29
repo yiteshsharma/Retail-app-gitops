@@ -7,7 +7,7 @@ replicaCount: 1
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-catalog
   pullPolicy: IfNotPresent
-  tag: 
+  tag: "1.3.0"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -74,15 +74,19 @@ configMap:
 
 app:
   persistence:
-    provider: in-memory
-    endpoint: ""
-    database: "catalog"
+    provider: mysql
+    endpoint: "mydb3.cxojydmxwly6.us-east-1.rds.amazonaws.com"
+    database: "catalogdb"
 
     secret:
-      create: true
+      create: false
       name: catalog-db
-      username: catalog
+      username: ""
       password: ""
+      useSecretsManager: true
+      secretsManager:
+        secretName: "retailstore-db-secret-1"
+        region: "us-east-1"
 
 mysql:
   create: false
