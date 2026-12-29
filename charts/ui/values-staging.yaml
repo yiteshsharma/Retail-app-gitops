@@ -2,6 +2,11 @@ environment: staging
 
 app:
   theme: green
+  endpoints:
+    catalog: http://retail-catalog-staging:80
+    carts: http://retail-carts-staging:80
+    checkout: http://retail-checkout-staging:80
+    orders: http://retail-orders-staging:80
 
 autoscaling:
   enabled: true

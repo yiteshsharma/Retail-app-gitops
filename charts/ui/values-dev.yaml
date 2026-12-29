@@ -1,7 +1,12 @@
-environment: test
+environment: dev
 
 app:
   theme: green
+  endpoints:
+    catalog: http://retail-catalog-dev:80
+    carts: http://retail-carts-dev:80
+    checkout: http://retail-checkout-dev:80
+    orders: http://retail-orders-dev:80
 
 autoscaling:
   enabled: true

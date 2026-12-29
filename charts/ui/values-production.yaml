@@ -6,6 +6,11 @@ image:
 
 app:
   theme: green
+  endpoints:
+    catalog: http://retail-catalog-production:80
+    carts: http://retail-carts-production:80
+    checkout: http://retail-checkout-production:80
+    orders: http://retail-orders-production:80
 
 autoscaling:
   enabled: true
