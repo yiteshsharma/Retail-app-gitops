@@ -1,0 +1,3 @@
+app:
+  endpoints:
+    orders: http://retail-orders-staging:80
