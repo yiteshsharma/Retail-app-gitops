@@ -1,4 +1,4 @@
-environment: dev
+environment: test
 
 app:
   theme: green
