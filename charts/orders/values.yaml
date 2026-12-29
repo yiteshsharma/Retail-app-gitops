@@ -93,6 +93,8 @@ app:
 
     sqs:
       queueName: "retail-dev-orders-queue"
+      queue: "retail-dev-orders-queue"
+      region: "us-east-1"
 
     rabbitmq:
       addresses: []

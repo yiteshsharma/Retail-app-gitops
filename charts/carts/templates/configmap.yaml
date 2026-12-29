@@ -15,6 +15,7 @@ data:
   RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.region }}
   {{- else }}
   RETAIL_CART_PERSISTENCE_DYNAMODB_CREATE_TABLE: "{{ .Values.app.persistence.dynamodb.createTable }}"
+  RETAIL_CART_PERSISTENCE_DYNAMODB_ENDPOINT: {{ .Values.app.persistence.dynamodb.endpoint | quote }}
   RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.region }}
   {{- end }}
   {{- end }}
