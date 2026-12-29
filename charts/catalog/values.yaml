@@ -75,7 +75,7 @@ configMap:
 app:
   persistence:
     provider: mysql
-    endpoint: "mydb3.cxojydmxwly6.us-east-1.rds.amazonaws.com"
+    endpoint: "retailstore-db-instance-1.cjzj8z8z8z8z.us-east-1.rds.amazonaws.com"
     database: "catalogdb"
 
     secret:
