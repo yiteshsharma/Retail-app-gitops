@@ -22,3 +22,13 @@ pdb:
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-ui
   tag: 1.3.0
+
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/liveness
+  tls: []
+  hosts: []
