@@ -20,5 +20,5 @@ pdb:
   enabled: false
 
 image:
-  repository: 180789647333.dkr.ecr.us-east-1.amazonaws.com/retail-store/ui
-  tag: sha-2f70b2a
+  repository: public.ecr.aws/aws-containers/retail-store-sample-ui
+  tag: 1.3.0

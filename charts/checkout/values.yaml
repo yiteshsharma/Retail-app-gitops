@@ -76,7 +76,7 @@ app:
   persistence:
     provider: redis
     redis:
-      endpoint: "retail-dev-checkout-redis.lwndbu.0001.use1.cache.amazonaws.com:6379"
+      endpoint: "retail-dev-checkout-redis.htjfxy.0001.use1.cache.amazonaws.com:6379"
 
   endpoints:
     orders: "http://orders:80"

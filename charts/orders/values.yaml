@@ -75,7 +75,7 @@ configMap:
 app:
   persistence:
     provider: postgres
-    endpoint: "orders-postgres-db.cxojydmxwly6.us-east-1.rds.amazonaws.com:5432"
+    endpoint: "orders-postgres-db.ckhqa24m8sa5.us-east-1.rds.amazonaws.com:5432"
     database: ordersdb
 
     secret:
