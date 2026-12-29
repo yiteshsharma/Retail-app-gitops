@@ -12,11 +12,11 @@ data:
   AWS_ACCESS_KEY_ID: key
   AWS_SECRET_ACCESS_KEY: secret
   RETAIL_CART_PERSISTENCE_DYNAMODB_ENDPOINT: http://{{ include "carts.dynamodb.fullname" . }}:{{ .Values.dynamodb.service.port }}
-  RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.region }}
+  RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.app.persistence.dynamodb.region }}
   {{- else }}
   RETAIL_CART_PERSISTENCE_DYNAMODB_CREATE_TABLE: "{{ .Values.app.persistence.dynamodb.createTable }}"
   RETAIL_CART_PERSISTENCE_DYNAMODB_ENDPOINT: {{ .Values.app.persistence.dynamodb.endpoint | quote }}
-  RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.region }}
+  RETAIL_CART_PERSISTENCE_DYNAMODB_REGION: {{ .Values.app.persistence.dynamodb.region }}
   {{- end }}
   {{- end }}
 {{- end }}
