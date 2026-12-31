@@ -4,6 +4,12 @@
 
 replicaCount: 1
 
+rollingUpdate:
+  maxUnavailable: 1
+
+readinessProbe:
+  path: /health
+
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-catalog
   pullPolicy: IfNotPresent
