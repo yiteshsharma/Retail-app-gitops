@@ -1,0 +1,7 @@
+replicaCount: 2
+
+rollingUpdate:
+  maxUnavailable: 0
+
+readinessProbe:
+  path: /catalog/size

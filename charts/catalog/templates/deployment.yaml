@@ -10,7 +10,7 @@ spec:
 {{- end }}
   strategy:
     rollingUpdate:
-      maxUnavailable: 1
+      maxUnavailable: {{ .Values.rollingUpdate.maxUnavailable }}
     type: RollingUpdate
   selector:
     matchLabels:
@@ -57,7 +57,7 @@ spec:
               protocol: TCP
           readinessProbe:
             httpGet:
-              path: /health
+              path: {{ .Values.readinessProbe.path | quote }}
               port: 8080
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
