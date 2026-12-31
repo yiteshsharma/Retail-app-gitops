@@ -5,3 +5,9 @@ rollingUpdate:
 
 readinessProbe:
   path: /catalog/size
+
+app:
+  persistence:
+    secret:
+      secretsManager:
+        secretName: retailstore-db-secret-catalog-dev
